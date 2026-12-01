@@ -1,0 +1,56 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net35</TargetFramework>
+    <DeployToGame Condition="'$(DeployToGame)' == ''">false</DeployToGame>
+    <DevFolder Condition="'$(DevFolder)' == ''"></DevFolder>
+    <LangVersion>latest</LangVersion>
+
+    <Title>Map Warp</Title>
+    <Product>Map Warp</Product>
+    <Authors>NewbieElton</Authors>
+    <Company>NewbieElton</Company>
+    <Description>Shows the room code under the map cursor and teleports to the selected room with Ctrl + submit.
+    <Version>0.1.0</Version>
+
+    <TargetName>MapWarp</TargetName>
+    <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
+    <GenerateDocumentationFile>True</GenerateDocumentationFile>
+    <DocumentationFile>bin\$(Configuration)\$(TargetName).xml</DocumentationFile>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Blasphemous.GameLibs" Version="4.0.67" />
+    <PackageReference Include="Blasphemous.ModdingAPI" Version="3.0.1" />
+  </ItemGroup>  <Import Project="$(MSBuildProjectDirectory)\PackageMod.targets" />
+
+
+  <Target Name="AddGeneratedFile" BeforeTargets="BeforeCompile;CoreCompile" Inputs="$(MSBuildAllProjects)" Outputs="$(IntermediateOutputPath)GeneratedFile.cs">
+
+    <!-- Create ModInfo class from relevant data -->
+    <PropertyGroup>
+      <GeneratedText>
+        <![CDATA[
+ namespace $(RootNamespace) { internal static partial class ModInfo { public const string MOD_VERSION = "$(Version)"%3B } }
+ ]]>
+      </GeneratedText>
+      <GeneratedFilePath>$(IntermediateOutputPath)ModInfo.cs</GeneratedFilePath>
+    </PropertyGroup>
+
+    <!-- Write ModInfo data to intermediate output -->
+    <ItemGroup>
+      <Compile Include="$(GeneratedFilePath)" />
+      <FileWrites Include="$(GeneratedFilePath)" />
+    </ItemGroup>
+    <WriteLinesToFile Lines="$(GeneratedText)" File="$(GeneratedFilePath)" WriteOnlyWhenDifferent="true" Overwrite="true" />
+
+  </Target>
+  
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies.net35" Version="1.0.3" PrivateAssets="all" />
+    <Compile Remove="Blasphemous.MapWarp.Tests/**/*.cs" />
+  </ItemGroup>
+
+</Project>
+
