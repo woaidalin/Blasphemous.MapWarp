@@ -10,7 +10,7 @@
     <Product>Map Warp</Product>
     <Authors>NewbieElton</Authors>
     <Company>NewbieElton</Company>
-    <Description>Shows the room code under the map cursor and teleports to the selected room with Ctrl + submit.
+    <Description>Shows the room code under the map cursor and teleports to the selected room with Ctrl + submit.</Description>
     <Version>0.1.0</Version>
 
     <TargetName>MapWarp</TargetName>
